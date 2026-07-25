@@ -1,1 +1,1 @@
-#E-Commerece-Project  JavaScript
+#E-Commerce-Project  JavaScript
