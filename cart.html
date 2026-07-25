@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrapper">
+
+    </div>
+
+    <script>
+        const cartProduct = JSON.parse(localStorage.getItem("cartItems"));
+        const Products = JSON.parse(localStorage.getItem("products"));
+
+        var filterproduct = [];
+
+        for (const key in Products) {
+            let temp;
+            temp = Products[key].filter((element) => {
+                return cartProduct.includes(element.model);
+            });
+            filterproduct.push(...temp);
+        }
+
+        let section = document.createElement("section");
+        let Cartmain = document.createElement("main");
+
+        let h2 = document.createElement('h2');
+        h2.append("Cart");
+        section.appendChild(h2);
+
+        for (const element of filterproduct) {
+            let div = document.createElement("div");
+            let h3 = document.createElement("h3");
+            let img = document.createElement("img");
+            let h4 = document.createElement("h4");
+            let h5 = document.createElement("h5");
+            let p = document.createElement("p");
+            let button = document.createElement("button");
+
+            h3.append(element.brand);
+            h4.append(element.model);
+            h5.append("₹" + element.price);
+            p.append(element.description);
+            img.src = element.image;
+            button.append("Tap To Remove");
+            button.classList.add("remove");
+
+
+            div.appendChild(h3);
+            div.appendChild(img);
+            div.appendChild(h4);
+            div.appendChild(h5);
+            div.appendChild(p);
+            div.appendChild(button);
+
+            Cartmain.appendChild(div);
+        }
+
+        section.appendChild(Cartmain);
+        document.querySelector(".wrapper").appendChild(section);
+
+        document.body.addEventListener("click", function (event) {
+
+            if (event.target.classList.contains("remove")) {
+
+                let model = event.target.parentElement.children[2].innerText;
+
+                let cartProduct = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+                cartProduct = cartProduct.filter((item) => {
+                    return item != model;
+                });
+
+                localStorage.setItem("cartItems", JSON.stringify(cartProduct));
+
+                event.target.parentElement.remove();
+            }
+
+        });
+    </script>
+</body>
+</html>
